@@ -30,7 +30,7 @@ Após editar fontes ou traduções, execute o build e os testes. Versione també
 - Navegação da árvore e menu com destinos equivalentes; links de salto, foco visível, diálogos nativos e títulos hierárquicos.
 - Tamanhos de texto 100%, 125% e 150%; zoom nativo do navegador permanece liberado.
 - Contraste ampliado e preferência de movimento reduzido; movimento ativado por padrão conforme a direção do projeto; o visitante pode reduzir os efeitos a qualquer momento.
-- A abertura usa uma ilustração da árvore em WebP responsivo. O desenho fica no enquadramento original enquanto linhas de luz em SVG preenchem a tela. Uma única camada de partículas reage ao ponteiro e ao toque.
+- A abertura usa uma ilustração da árvore em WebP responsivo com canal alfa. O desenho fica no enquadramento original enquanto linhas de luz em SVG preenchem a tela. Uma única camada de partículas reage ao ponteiro e ao toque.
 - Filtros acessíveis com anúncio de resultados e contatos diretos por email/WhatsApp.
 - Preferências de acessibilidade e idioma são locais. Tradução de crioulo cabo-verdiano usa Santiago como referência e deve ser revista por falantes antes de ser tratada como tradução certificada.
 

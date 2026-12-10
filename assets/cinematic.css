@@ -33,7 +33,8 @@
 .js #back-to-top[hidden]{display:none!important}
 
 /* The artwork stays at its designed size. Only the light crosses the full frame. */
-.tree-art{mix-blend-mode:screen;pointer-events:none}
+/* The WebP already has an alpha channel. Composite it directly over the site's halo. */
+.tree-art{mix-blend-mode:normal;pointer-events:none}
 .tree-portrait{display:block;width:100%;height:100%;object-fit:contain}
 .cinematic .tree-world{opacity:var(--tree-presence,1)}
 .cinematic .intro-current{display:block;position:absolute;inset:0;z-index:9;opacity:var(--current-opacity,0);background:radial-gradient(ellipse at 50% 50%,#9f581c44,transparent 58%),radial-gradient(ellipse at 20% 28%,#11636a24,transparent 54%)}
@@ -60,10 +61,6 @@
 .tree-disc>.tree-orbit{border-radius:50%;transform:none}
 .tree-disc>.tree-orbit:after{inset:9%}
 .tree-disc>.tree-art{inset:9%;width:82%;height:82%;transform:none}
-.tree-portrait{
-  mask-image:linear-gradient(to right,transparent,#000 6%,#000 94%,transparent),linear-gradient(to bottom,transparent,#000 6%,#000 94%,transparent);
-  mask-composite:intersect;
-}
 .tree-links{inset:0}
 .tree-caption{bottom:-1.6rem;line-height:1.3}
 .tree-disc .rune-ring{transform-origin:50% 50%}

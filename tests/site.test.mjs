@@ -298,13 +298,17 @@ test('hero uses responsive artwork and a full-frame light transition', () => {
     const html = read(pageName(locale));
     assert.match(html, /<div id="home"><section id="hero"/);
     assert.match(html, /class="tree-disc"[^>]*>\s*<div class="tree-orbit"[\s\S]*?class="rune-ring"[\s\S]*?class="tree-portrait"[\s\S]*?<\/div>\s*<\/div>\s*<nav class="tree-links"/);
-    assert.match(html, /<img class="tree-portrait"[^>]+yggdrasil-ember-mobile\.webp 560w/);
+    assert.match(html, /<img class="tree-portrait"[^>]+yggdrasil-gilded-mobile\.webp 560w/);
     assert.match(html, /class="intro-current"[\s\S]*?preserveAspectRatio="none"/);
     assert.doesNotMatch(html, /<img[^>]+(?:yggdrasil\.jpg|tree-particles)|<script[^>]+matter\.min\.js/);
     assert.match(html, /id="back-to-top"[^>]+href="#home"[^>]+aria-label="[^"]+"/);
   }
-  assert.ok(fs.statSync(path.join(root, 'assets/yggdrasil-ember-mobile.webp')).size < 90_000);
-  assert.ok(fs.statSync(path.join(root, 'assets/yggdrasil-ember.webp')).size < 220_000);
+  for (const [file, limit] of [['yggdrasil-gilded-mobile.webp', 90_000], ['yggdrasil-gilded.webp', 220_000]]) {
+    const webp = fs.readFileSync(path.join(root, 'assets', file));
+    assert.ok(webp.length < limit, `${file} exceeds the image budget`);
+    assert.equal(webp.toString('ascii', 8, 16), 'WEBPVP8X');
+    assert.ok(webp[20] & 0x10, `${file} must carry an alpha channel`);
+  }
   assert.ok(fs.statSync(path.join(root, 'assets/projects/bantads.webp')).size < 120_000);
   assert.ok(fs.statSync(path.join(root, 'assets/projects/tetris.webp')).size < 500_000);
 });
