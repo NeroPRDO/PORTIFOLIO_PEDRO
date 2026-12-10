@@ -2,6 +2,8 @@
 (() => {
   const root=document.documentElement, $=s=>document.querySelector(s);
   const intro=$('#intro-stage'), hero=$('#home'), tree=$('.tree-world'), moons=$('#moon-stage');
+  const moonSystem=$('.moon-system'), moonSticky=$('.moon-sticky'), mainMoon=$('#moon-large');
+  const connector=$('.moon-connector'), connectorPath=connector.querySelector('path');
   const clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
   const smooth=x=>{x=clamp(x);return x*x*(3-2*x)};
   const messages=JSON.parse($('#messages').textContent);
@@ -27,7 +29,7 @@
       });ctx.putImageData(data,0,0);
     };
   }
-  const drawLarge=sphere($('#moon-large'),1337,[1,.88,.64]),drawSmall=sphere($('#moon-small'),872,[.75,.88,1]);
+  const drawLarge=sphere(mainMoon,1337,[1,.88,.64]),drawSmall=sphere($('#moon-small'),872,[.75,.88,1]);
   function layout(){
     const reduced=root.classList.contains('reduce-motion');
     active=!reduced&&parseFloat(getComputedStyle(root).fontSize)<=18&&innerHeight>=500;
@@ -38,7 +40,10 @@
     introTop=intro.getBoundingClientRect().top+scrollY;
     introTravel=Math.max(1,intro.offsetHeight-hero.offsetHeight);
     moonTop=moons.getBoundingClientRect().top+scrollY;
-    moonTravel=Math.max(1,moons.offsetHeight-$('.moon-sticky').offsetHeight);
+    moonTravel=Math.max(1,moons.offsetHeight-moonSticky.offsetHeight);
+    const focusX=mainMoon.offsetLeft+mainMoon.offsetWidth/2;
+    const focusY=mainMoon.offsetTop+mainMoon.offsetHeight/2;
+    moonSystem.style.transformOrigin=`${focusX}px ${focusY}px`;
     lastPhase=-1;update();
   }
   function update(){
@@ -58,29 +63,50 @@
     hero.dataset.zoom=(1+zoom*17).toFixed(2);
     const m=active?clamp((scrollY-moonTop)/moonTravel):.44;
     moons.dataset.progress=m.toFixed(4);
-    const cycle=clamp(m/.78),index=cycle>=1?0:Math.min(7,Math.floor(cycle*8));
+    const phaseProgress=clamp(m/.78);
+    const cycle=phaseProgress*.9;
+    const index=Math.min(7,Math.round(cycle*8));
     const quantized=Math.round(cycle*180);
     if(quantized!==lastPhase){drawLarge(cycle);drawSmall(cycle);lastPhase=quantized;}
     $('#moon-phase-name').textContent=messages[phases[index]];
     [...$('.phase-dots').children].forEach((dot,i)=>dot.classList.toggle('current',i===index));
     moons.dataset.phase=phases[index];
-    moons.style.setProperty('--moon-zoom',1+smooth((m-.8)/.16)*22);
+    const zoomFactor=smooth((m-.8)/.16);
+    moons.style.setProperty('--moon-zoom',1+zoomFactor*22);
     moons.style.setProperty('--moon-dark',smooth((m-.9)/.09));
     moons.style.setProperty('--moon-copy',1-smooth((m-.78)/.08));
-    // Continue the main thread over this opaque scene, ending exactly at the moon.
-    const sr=$('.moon-sticky').getBoundingClientRect(),lr=$('#moon-large').getBoundingClientRect();
-    const ex=lr.left+lr.width/2-sr.left,ey=lr.top+lr.height/2-sr.top;
-    const connector=$('.moon-connector'),path=connector.querySelector('path');
-    connector.setAttribute('viewBox',`0 0 ${sr.width} ${sr.height}`);
-    const turn=Math.min(ey-20,$('.moon-heading').getBoundingClientRect().bottom-sr.top+24);
-    path.setAttribute('d',`M 20 0 L 20 ${turn} C 20 ${ey}, ${ex} ${turn}, ${ex} ${ey}`);
-    const length=path.getTotalLength(),reveal=active?clamp((innerHeight-sr.top)/(innerHeight*.7)):1;
-    path.style.strokeDasharray=length;path.style.strokeDashoffset=length*(1-reveal);
-    connector.style.opacity=1-smooth((m-.75)/.1);
-    moons.dataset.tipX=ex+sr.left;moons.dataset.tipY=ey+sr.top;
+    updateLunarThread(m);
     // The line terminates at the great moon; its moving endpoint stirs the rain.
     const contact=$('#contact').getBoundingClientRect();
     $('#contact').style.setProperty('--contact-reveal',active?clamp((innerHeight-contact.top)/(innerHeight*.6)):1);
+  }
+  function updateLunarThread(progress){
+    if(progress>=.85){
+      connector.style.opacity=0;
+      delete moons.dataset.tipX;delete moons.dataset.tipY;
+      return;
+    }
+    const viewport=moonSticky.getBoundingClientRect();
+    const moon=mainMoon.getBoundingClientRect();
+    const endX=moon.left+moon.width/2-viewport.left;
+    const endY=moon.top+moon.height/2-viewport.top;
+    const bend=Math.max(0,Math.min(endY-20,$('.moon-heading').getBoundingClientRect().bottom-viewport.top+24));
+    connector.setAttribute('viewBox',`0 0 ${viewport.width} ${viewport.height}`);
+    connectorPath.setAttribute('d',`M 20 0 L 20 ${bend} C 20 ${endY}, ${endX} ${bend}, ${endX} ${endY}`);
+    const length=connectorPath.getTotalLength();
+    const targetY=innerHeight*.64-viewport.top;
+    let start=0,end=length;
+    for(let i=0;active&&i<13;i++){
+      const mid=(start+end)/2;
+      if(connectorPath.getPointAtLength(mid).y<targetY)start=mid;else end=mid;
+    }
+    const drawn=active?(start+end)/2:length;
+    connectorPath.style.strokeDasharray=length;
+    connectorPath.style.strokeDashoffset=length-drawn;
+    connector.style.opacity=1-smooth((progress-.75)/.1);
+    const tip=connectorPath.getPointAtLength(drawn);
+    moons.dataset.tipX=tip.x+viewport.left;
+    moons.dataset.tipY=tip.y+viewport.top;
   }
   function schedule(){if(!frame)frame=requestAnimationFrame(update)}
   window.addEventListener('scroll',schedule,{passive:true});

@@ -80,9 +80,10 @@
       return {top:top+mainTop,bottom:bottom+mainTop,center:y+mainTop,element:chapter};
     });
     const mr=$('#moon-stage').getBoundingClientRect();
-    const endY=mr.top+scrollY-mainTop+Math.min(height*.55,450);
-    const endX=main.clientWidth*.4;
-    d+=` C ${previous.x} ${previous.y+80}, ${endX} ${endY-100}, ${endX} ${endY}`;
+    const endY=mr.top+scrollY-mainTop;
+    const endX=20; // Matches the entrance of the connector inside the lunar scene.
+    const gap=endY-previous.y;
+    d+=` C ${previous.x} ${previous.y+gap*.3}, ${endX} ${endY-gap*.35}, ${endX} ${endY}`;
     guide.setAttribute('d',d); light.setAttribute('d',d);
     pathLength=light.getTotalLength();
     light.style.strokeDasharray=pathLength;
@@ -230,7 +231,7 @@
     const inWork=$('#work').getBoundingClientRect(),inAbout=$('#about').getBoundingClientRect();
     const quiet=(inWork.top<height*.5&&inWork.bottom>height*.5)||(inAbout.top<height*.5&&inAbout.bottom>height*.5);
     const lunar=$('#moon-stage'),lunarRect=lunar.getBoundingClientRect();
-    const source=lunarRect.top<height*.5&&lunarRect.bottom>height*.5?lunar:thread;
+    const source=lunarRect.top<height*.64&&lunarRect.bottom>height*.64?lunar:thread;
     const tip={x:Number(source.dataset.tipX||-1000),y:Number(source.dataset.tipY||-1000)};
     const wind=Math.sin(now*.00022)*1.2+Math.sin(now*.00061)*.4;
     if(rain.length!==(width<760?90:170))rain=Array.from({length:width<760?90:170},()=>({x:Math.random()*width,y:Math.random()*height,vx:0,vy:.6+Math.random()*1.5,size:.5+Math.random()*1.3}));
