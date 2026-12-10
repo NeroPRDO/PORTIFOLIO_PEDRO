@@ -30,7 +30,7 @@ Após editar fontes ou traduções, execute o build e os testes. Versione també
 - Navegação da árvore e menu com destinos equivalentes; links de salto, foco visível, diálogos nativos e títulos hierárquicos.
 - Tamanhos de texto 100%, 125% e 150%; zoom nativo do navegador permanece liberado.
 - Contraste ampliado e preferência de movimento reduzido; movimento ativado por padrão conforme a direção do projeto; o visitante pode reduzir os efeitos a qualquer momento.
-- Animação da copa limitada a 80 partículas e pausada fora da tela ou com aba inativa.
+- Árvore vetorial gerada no build. O zoom altera a janela do desenho, com uma única camada de partículas que reage ao ponteiro e ao toque.
 - Filtros acessíveis com anúncio de resultados e contatos diretos por email/WhatsApp.
 - Preferências de acessibilidade e idioma são locais. Tradução de crioulo cabo-verdiano usa Santiago como referência e deve ser revista por falantes antes de ser tratada como tradução certificada.
 
@@ -44,7 +44,7 @@ Formação informada pelo titular: TADS/UFPR 2024–2027, conclusão prevista ao
 
 ## Imagens
 
-Árvore, retrato atual e capturas BANTADS, Compactação e Busca, Shell Backup e Tetris: arquivos fornecidos pelo titular em `FOTOS` e `FOTOS/NEW`. O GIF do Tetris tem uma alternativa estática para movimento reduzido. Prévias ajuda.cantina e DIEGÉTIKA mantidas. Divisão de Despesas e Manutenção de Equipamentos usam composições ilustrativas. Ilustrações narrativas e cursor são SVGs originais da interface. Logotipo UFPR identifica a instituição acadêmica. Não foram utilizadas fotos extraídas do Instagram.
+Retrato atual e capturas BANTADS, Compactação e Busca, Shell Backup e Tetris: arquivos fornecidos pelo titular em `FOTOS` e `FOTOS/NEW`. A animação WebP do Tetris tem uma alternativa estática para movimento reduzido. Prévias ajuda.cantina e DIEGÉTIKA mantidas. Divisão de Despesas e Manutenção de Equipamentos usam composições ilustrativas. Ilustrações narrativas e cursor são SVGs originais da interface. Logotipo UFPR identifica a instituição acadêmica. Não foram utilizadas fotos extraídas do Instagram.
 
 ## Google Analytics
 
@@ -58,7 +58,7 @@ As páginas estáticas geradas ficam na raiz da branch `main`, compatíveis com 
 
 `assets/experience.js` e `assets/experience.css` implementam o conto autoral de Varnor em seis capítulos traduzidos, com fio SVG desenhado pela posição de rolagem, zoom da árvore, círculo rúnico horário, cursor e rastros luminosos. A rolagem permanece nativa, sem bloquear roda, toque ou teclado. A jornada usa deslocamento horizontal também em celulares com altura suficiente; texto ampliado, janelas muito baixas e movimento reduzido usam cartões em fluxo normal.
 
-O laboratório de tecnologias usa Matter.js para colisões, gravidade e arraste. Inclui impulso, reorganização e pausa por botões. Efeitos param quando a aba está inativa; física e GIF param fora da área visível. Movimento reduzido mantém a história e o conteúdo acessíveis sem animação. Os rastros do fundo são partículas Canvas 2D, não uma simulação de fluidos WebGL.
+O laboratório de tecnologias usa Matter.js para colisões, gravidade e arraste. Inclui impulso, reorganização e pausa por botões. Efeitos param quando a aba está inativa; física e a animação do Tetris param fora da área visível. Movimento reduzido mantém a história e o conteúdo acessíveis sem animação. Os rastros do fundo são partículas Canvas 2D, não uma simulação de fluidos WebGL.
 
 ## Cenas, chuva e áudio
 

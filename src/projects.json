@@ -27,7 +27,7 @@
       "PostgreSQL"
     ],
     "style": "banking",
-    "image": "assets/projects/bantads.png"
+    "image": "assets/projects/bantads.webp"
   },
   {
     "id": 3,
@@ -116,7 +116,7 @@
       "2D"
     ],
     "image": "assets/projects/tetris.png",
-    "motionImage": "assets/projects/tetris.gif",
+    "motionImage": "assets/projects/tetris.webp",
     "style": "tetris"
   }
 ]

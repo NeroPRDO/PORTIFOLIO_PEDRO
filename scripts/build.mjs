@@ -1,3 +1,4 @@
+import {treeGeometry} from './tree.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
@@ -11,6 +12,7 @@ const projects=JSON.parse(read('src/projects.json'));
 const template=read('src/template.html');
 const en=JSON.parse(read('src/en.json'));
 const technologies=[['HTML','CSS','JavaScript','TypeScript','React','Angular','Bootstrap'],['C / C++','C#','Java','Python','Pascal'],['MySQL','PostgreSQL','MongoDB','Oracle SQL','SQL'],['Unix / Linux','Cisco Packet Tracer','GNS3','Wireshark','VirtualBox'],['UML','Figma','Balsamiq','Lucidchart','Bizagi','Microsoft Visio'],['Git / GitHub','Scrum','Canva']];
+const treeDrawing=treeGeometry();
 const marks=['hearth','honey','sisters','dragon','lance','phases'];
 for(const [locale,short] of languages){
  const t=JSON.parse(read(`src/${locale}.json`));
@@ -22,7 +24,7 @@ for(const [locale,short] of languages){
   const html=`<article class="project project-featured" data-category="${p.category}" id="project-${p.id}">${screenshot}<div class="project-heading"><span class="project-index">${String(i+1).padStart(2,'0')}</span><div><p class="project-type">${escape(t[`p${p.id}Type`])}</p><h3>${escape(p.name)}</h3></div><span class="project-year">${p.year}</span></div><p class="project-description">${escape(t[`p${p.id}Desc`])}</p>${tags(p.tags)}<div class="project-links">${p.live?`<a href="${p.live}" target="_blank" rel="noopener noreferrer" aria-label="${escape(t.live)}: ${escape(p.name)}">${escape(t.live)} ↗</a>`:''}<a href="https://github.com/NeroPRDO/${p.repo}" target="_blank" rel="noopener noreferrer" aria-label="${escape(t.source)}: ${escape(p.name)}">${escape(t.source)} ↗</a>${p.editor?`<a href="${p.editor}" target="_blank" rel="noopener noreferrer">${escape(t.editor)} ↗</a>`:''}</div></article>`;
   return html+(i===3?story(2):'');
  }).join('\n');
- const values={...Object.fromEntries(Object.entries(t).map(([k,v])=>[k,escape(v)])),locale,languageShort:short,canonical:base+filename(locale),projects:projectHtml,projectTotal:projects.length,
+ const values={...Object.fromEntries(Object.entries(t).map(([k,v])=>[k,escape(v)])),treeDrawing,locale,languageShort:short,canonical:base+filename(locale),projects:projectHtml,projectTotal:projects.length,
   ...Object.fromEntries([1,3,4,5,6].map(n=>['story'+n,story(n)])),
   skillsCards:technologies.map((list,i)=>`<article class="skill-card"><span class="skill-number" aria-hidden="true">0${i+1}</span><h3>${escape(t[`s${i+1}`])}</h3><p>${escape(t[`s${i+1}Body`])}</p>${tags(list)}</article>`).join(''),
   languageLinks:languages.map(([code,,name])=>`<a href="${filename(code)}" lang="${code}" hreflang="${code}" ${code===locale?'aria-current="page"':''}>${name}</a>`).join(''),

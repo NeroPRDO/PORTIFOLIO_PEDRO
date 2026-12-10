@@ -6,10 +6,9 @@
   const root = document.documentElement;
   const clamp = (n, lo=0, hi=1) => Math.min(hi, Math.max(lo,n));
   const finePointer = matchMedia('(hover: hover) and (pointer: fine)');
-  const systemMotion = matchMedia('(prefers-reduced-motion: reduce)');
   const reduced = () => root.classList.contains('reduce-motion');
   const messages = JSON.parse($('#messages').textContent);
-  const main = $('#main'), hero = $('#home'), world = $('.tree-world');
+  const main = $('#main'), hero = $('#hero'), world = $('.tree-world');
   const chapters = $$('.story-chapter');
   const thread = $('#story-thread'), guide = $('.thread-guide'), light = $('.thread-light'), head = $('.thread-head');
   const aura = $('#cursor-aura');
@@ -19,7 +18,9 @@
   let width=innerWidth, height=innerHeight, mainTop=0, pathLength=0;
   let frame=0, lastFrame=0, lastScroll=scrollY, velocity=0, dirty=true;
   let pointer={x:-1000,y:-1000}, auraPoint={x:-1000,y:-1000};
-  let rain=[],trail=[], sparks=[], pointerActive=false, storyPositions=[];
+  let rain=[], sparks=[], pointerActive=false, storyPositions=[], pathSamples=[], touchUntil=0;
+  let quiet=false, lunarActive=false, effectVisible=true, etherCleared=false;
+  let physicsLoading;
   let journeyStart=0, journeyTravel=0, journeyProgress=0, journeyOffset=100;
   let resizeTimer;
   const journey=$('#journey'), stage=$('.journey-stage'), track=$('.journey-track'), windowEl=$('.journey-window');
@@ -29,10 +30,11 @@
   let engine, bodies=[], physicsWidth=0, physicsHeight=0, physicsVisible=false, physicsPaused=false, physicsAccumulator=0;
   let grabbed=null, dragPoint=null, lastDrag=null;
   const labels=['HTML','CSS','JavaScript','SQL','React','Python','Git','Java'];
+  const work=$('#work'), about=$('#about'), lunar=$('#moon-stage');
   const colors=['#e9c47e','#89d7c8','#b5a5df','#d3c9aa'];
 
   function setupCanvas(canvas, context, w, h) {
-    const dpr=Math.min(devicePixelRatio||1,1.5);
+    const dpr=canvas===field?1:Math.min(devicePixelRatio||1,1.5);
     canvas.width=Math.round(w*dpr); canvas.height=Math.round(h*dpr);
     context?.setTransform(dpr,0,0,dpr,0,0);
   }
@@ -87,6 +89,8 @@
     guide.setAttribute('d',d); light.setAttribute('d',d);
     pathLength=light.getTotalLength();
     light.style.strokeDasharray=pathLength;
+    const count=Math.ceil(pathLength/24);
+    pathSamples=Array.from({length:count+1},(_,i)=>light.getPointAtLength(i/count*pathLength));
     updateThread();
   }
 
@@ -94,12 +98,13 @@
     if (!pathLength) return;
     if (reduced()) {light.style.strokeDashoffset=0;return;}
     const target=scrollY+height*.64-mainTop;
-    let low=0,high=pathLength;
-    // Every segment progresses downward; find the illuminated length at the reader's position.
-    for(let i=0;i<17;i++){const mid=(low+high)/2;light.getPointAtLength(mid).y<target?low=mid:high=mid;}
-    const length=(low+high)/2;
+    let low=0,high=pathSamples.length-1;
+    while(high-low>1){const mid=(low+high)>>1;if(pathSamples[mid].y<target)low=mid;else high=mid;}
+    const start=pathSamples[low],end=pathSamples[high];
+    const fraction=clamp((target-start.y)/Math.max(1,end.y-start.y));
+    const length=(low+fraction)/(pathSamples.length-1)*pathLength;
+    const point={x:start.x+(end.x-start.x)*fraction,y:start.y+(end.y-start.y)*fraction};
     light.style.strokeDashoffset=pathLength-length;
-    const point=light.getPointAtLength(length);
     head.setAttribute('cx',point.x);head.setAttribute('cy',point.y);
     thread.dataset.progress=(length/pathLength).toFixed(4);
     thread.dataset.tipX=point.x;thread.dataset.tipY=point.y+mainTop-scrollY;
@@ -108,6 +113,10 @@
   function updateScrollScenes() {
     const motion=!reduced();
     const y=scrollY;
+    const isInView=(el,ratio)=>{const rect=el.getBoundingClientRect();return rect.top<height*ratio&&rect.bottom>height*ratio};
+    quiet=isInView(work,.5)||isInView(about,.5);
+    lunarActive=isInView(lunar,.64);
+    effectVisible=!hero.classList.contains('tree-closeup')||$('#home').getBoundingClientRect().bottom<height*.9;
     const heroRect=hero.getBoundingClientRect();
     const heroProgress=clamp(-heroRect.top/Math.max(heroRect.height,1));
     world.style.setProperty('--hero-scale',motion&&!root.classList.contains('cinematic')?(1+heroProgress*.34).toFixed(3):'1');
@@ -228,27 +237,40 @@
     if(!fieldContext)return;
     const c=fieldContext;c.clearRect(0,0,width,height);
     // Gold rain with periodic wind. Both touch and the narrative tip disturb the field.
-    const inWork=$('#work').getBoundingClientRect(),inAbout=$('#about').getBoundingClientRect();
-    const quiet=(inWork.top<height*.5&&inWork.bottom>height*.5)||(inAbout.top<height*.5&&inAbout.bottom>height*.5);
-    const lunar=$('#moon-stage'),lunarRect=lunar.getBoundingClientRect();
-    const source=lunarRect.top<height*.64&&lunarRect.bottom>height*.64?lunar:thread;
+    const source=lunarActive?lunar:thread;
     const tip={x:Number(source.dataset.tipX||-1000),y:Number(source.dataset.tipY||-1000)};
     const wind=Math.sin(now*.00022)*1.2+Math.sin(now*.00061)*.4;
-    if(rain.length!==(width<760?90:170))rain=Array.from({length:width<760?90:170},()=>({x:Math.random()*width,y:Math.random()*height,vx:0,vy:.6+Math.random()*1.5,size:.5+Math.random()*1.3}));
-    rain.forEach(p=>{
+    const count=width<760?54:100;
+    if(rain.length!==count)rain=Array.from({length:count},()=>({x:Math.random()*width,y:Math.random()*height,vx:0,vy:.6+Math.random()*1.5,size:.5+Math.random()*1.3}));
+    const connect=pointerAllowed()&&pointerActive||now<touchUntil;
+    const interactionX=pointer.x,interactionY=pointer.y;
+    const nodes=[];
+    c.beginPath();c.globalAlpha=quiet?.19:.47;c.strokeStyle='#edc77b';c.lineWidth=1;
+    for(const p of rain){
       p.vx+=(wind-p.vx)*.016;
-      for(const source of [tip,pointer]){const dx=p.x-source.x,dy=p.y-source.y,d=Math.hypot(dx,dy);if(d<150&&d>1){p.vx+=dx/d*(1-d/150)*.8;p.y+=dy/d*(1-d/150)*3;}}
+      const tx=p.x-tip.x,ty=p.y-tip.y,td=Math.hypot(tx,ty);
+      if(td<115&&td>1){p.vx+=tx/td*(1-td/115)*.65;p.y+=ty/td*(1-td/115)*2;}
+      if(connect){
+        const dx=interactionX-p.x,dy=interactionY-p.y,d2=dx*dx+dy*dy;
+        if(d2<135**2){
+          const pull=.009*(1-d2/(135**2));
+          p.x+=dx*pull;p.y+=dy*pull;
+          nodes.push({p,d2});
+        }
+      }
       p.x+=p.vx*dt/16;p.y+=p.vy*dt/16;
-      if(p.y>height+10){p.y=-10;p.x=Math.random()*width;}if(p.x>width+10)p.x=-10;if(p.x< -10)p.x=width+10;
-      c.globalAlpha=quiet?.12:.42;c.strokeStyle='#edc77b';c.lineWidth=p.size;c.beginPath();c.moveTo(p.x,p.y);c.lineTo(p.x-p.vx*3,p.y-p.vy*5);c.stroke();
-    });
-    field.dataset.wind=wind.toFixed(2);field.dataset.density=quiet?'quiet':'full';
-    trail=trail.filter(p=>now-p.time<950);
-    if(trail.length>2){
-      ['#eac379','#7ccec9','#af96d7'].forEach((color,layer)=>{
-        c.beginPath();c.strokeStyle=color;c.lineWidth=2.5+layer*1.7;c.shadowColor=color;c.shadowBlur=25;c.globalAlpha=.65-layer*.09;
-        trail.forEach((p,i)=>{const age=(now-p.time)/950,off=Math.sin(i*.4+now*.002)*age*13*layer;const x=p.x+off,y=p.y-off;i?c.lineTo(x,y):c.moveTo(x,y);});c.stroke();
-      });
+      if(p.y>height+10){p.y=-10;p.x=Math.random()*width;}
+      if(p.x>width+10)p.x=-10;
+      if(p.x< -10)p.x=width+10;
+      c.moveTo(p.x,p.y);c.lineTo(p.x-p.vx*3,p.y-p.vy*5);
+    }
+    c.stroke();
+    nodes.sort((a,b)=>a.d2-b.d2);
+    for(const {p,d2} of nodes.slice(0,width<760?6:9)){
+      c.globalAlpha=(quiet?.43:.77)*(1-Math.sqrt(d2)/180);
+      c.strokeStyle='#f9d793';c.fillStyle='#ffeab4';c.beginPath();
+      c.moveTo(interactionX,interactionY);c.lineTo(p.x,p.y);c.stroke();
+      c.beginPath();c.arc(p.x,p.y,2,0,Math.PI*2);c.fill();
     }
     c.shadowBlur=0;
     sparks=sparks.filter(p=>p.life>0);
@@ -264,10 +286,9 @@
     if(allowed){auraPoint.x+=(pointer.x-auraPoint.x)*.25;auraPoint.y+=(pointer.y-auraPoint.y)*.25;aura.style.transform=`translate3d(${auraPoint.x}px,${auraPoint.y}px,0)`;}
   }
   window.addEventListener('pointermove',event=>{
-    if(event.pointerType!=='mouse'){pointer={x:event.clientX,y:event.clientY};return;}
+    if(event.pointerType!=='mouse')return;
     pointer={x:event.clientX,y:event.clientY};
     if(!pointerActive)auraPoint={...pointer};pointerActive=true;
-    if(pointerAllowed()) {trail.push({...pointer,time:performance.now()});if(trail.length>36)trail.shift();}
     const visual=event.target.closest('.project-visual');
     if(visual&&!reduced()){const r=visual.getBoundingClientRect();visual.style.setProperty('--tilt-x',((.5-(pointer.y-r.top)/r.height)*12)+'deg');visual.style.setProperty('--tilt-y',(((pointer.x-r.left)/r.width-.5)*16)+'deg');}
   },{passive:true});
@@ -277,21 +298,31 @@
   window.addEventListener('pointerdown',event=>{
     if(reduced())return;
     pointer={x:event.clientX,y:event.clientY};
-    for(let i=0;i<16;i++){const angle=i*Math.PI/8;sparks.push({x:event.clientX,y:event.clientY,vx:Math.cos(angle)*(1+i%3),vy:Math.sin(angle)*(1+i%3),life:850,size:i%3===0?1.8:1,color:colors[i%3]});}
+    if(event.pointerType!=='mouse'&&!root.classList.contains('native-cursor'))touchUntil=performance.now()+800;
+    for(let i=0;i<8;i++){const angle=i*Math.PI/4;sparks.push({x:event.clientX,y:event.clientY,vx:Math.cos(angle)*(1+i%3),vy:Math.sin(angle)*(1+i%3),life:850,size:i%3===0?1.8:1,color:colors[i%3]});}
     if(sparks.length>80)sparks=sparks.slice(-80);
   },{passive:true});
   window.addEventListener('blur',()=>{pointerActive=false;root.classList.remove('magic-pointer');aura.classList.remove('active');release();});
 
+  function loadPhysics(){
+    if(engine||physicsLoading||reduced())return;
+    const script=document.createElement('script');
+    script.src='assets/vendor/matter.min.js';
+    script.onload=()=>{physicsLoading=null;makePhysics();};
+    script.onerror=()=>{physicsLoading=null;script.remove();};
+    physicsLoading=script;document.head.append(script);
+  }
   const imageObserver=new IntersectionObserver(entries=>entries.forEach(entry=>{
     const img=entry.target;img.dataset.inView=String(entry.isIntersecting);
     img.src=entry.isIntersecting&&!reduced()?img.dataset.motionSrc:img.dataset.stillSrc;
   }),{rootMargin:'100px'});
   $$('img[data-motion-src]').forEach(img=>imageObserver.observe(img));
-  const physicsObserver=new IntersectionObserver(entries=>{physicsVisible=entries[0].isIntersecting;},{rootMargin:'80px'});physicsObserver.observe(physicsStage);
+  const physicsObserver=new IntersectionObserver(entries=>{physicsVisible=entries[0].isIntersecting;},{rootMargin:'40px'});physicsObserver.observe(physicsStage);
+  const physicsPreload=new IntersectionObserver(entries=>{if(entries[0].isIntersecting)loadPhysics();},{rootMargin:'500px'});physicsPreload.observe(physicsStage);
 
   function layout(){
     width=innerWidth;height=innerHeight;
-    setupCanvas(field,fieldContext,width,height);
+    if(field.width!==width||field.height!==height)setupCanvas(field,fieldContext,width,height);
     layoutJourney();layoutThread();
     if(engine&&Math.abs(physicsWidth-physicsStage.clientWidth)>2)makePhysics();
     dirty=true;updateScrollScenes();
@@ -301,27 +332,33 @@
   new ResizeObserver(scheduleLayout).observe(main);
   window.addEventListener('scroll',()=>{dirty=true;},{passive:true});
   window.addEventListener('preferenceschange',()=>{
-    release();trail=[];sparks=[];
+    release();sparks=[];touchUntil=0;
+    if(physicsVisible)loadPhysics();
     $$('img[data-motion-src]').forEach(img=>{img.src=!reduced()&&img.dataset.inView==='true'?img.dataset.motionSrc:img.dataset.stillSrc;});
     updateCursor();layout();start();
   });
   finePointer.addEventListener('change',()=>{updateCursor();start();});
-  systemMotion.addEventListener('change',()=>{layout();start();});
   document.addEventListener('visibilitychange',()=>{if(document.hidden){if(frame)cancelAnimationFrame(frame);frame=0;release();}else{dirty=true;start();}});
 
   function tick(now){
     frame=0;
     if(document.hidden)return;
     const dt=lastFrame?now-lastFrame:16;
-    if(dt<(width<760?30:15)){frame=requestAnimationFrame(tick);return;}
+    if(!dirty&&dt<(width<760?32:22)){frame=requestAnimationFrame(tick);return;}
     lastFrame=now;
     const diff=scrollY-lastScroll;velocity=velocity*.75+diff*.25;lastScroll=scrollY;
     if(dirty){updateScrollScenes();dirty=false;}
-    if(!reduced()){updateCursor();drawEther(now,Math.min(dt,40));updatePhysics(dt);frame=requestAnimationFrame(tick);}
+    if(!reduced()){
+      updateCursor();
+      if(effectVisible){drawEther(now,Math.min(dt,40));etherCleared=false;}
+      else if(!etherCleared){fieldContext?.clearRect(0,0,width,height);etherCleared=true;}
+      updatePhysics(dt);
+      frame=requestAnimationFrame(tick);
+    }
     else {fieldContext?.clearRect(0,0,width,height);updateCursor();}
   }
   function start(){if(frame)cancelAnimationFrame(frame);lastFrame=0;frame=requestAnimationFrame(tick);}
   // Reduced motion still updates the static progress display after native scrolling.
   window.addEventListener('scroll',()=>{if(reduced())start();},{passive:true});
-  makePhysics();layout();start();
+  layout();start();
 })();

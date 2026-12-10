@@ -15,12 +15,10 @@
   <link rel="canonical" href="{{canonical}}">
   {{alternates}}
   <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
-  <link rel="preload" href="assets/yggdrasil.jpg" as="image" fetchpriority="high">
   <link rel="stylesheet" href="assets/styles.css">
   <script src="assets/preferences.js"></script>
   <script type="module" src="assets/app.js"></script>
   <link rel="stylesheet" href="assets/experience.css">
-  <script defer src="assets/vendor/matter.min.js"></script>
   <script defer src="assets/cinematic.js"></script>
   <script defer src="assets/experience.js"></script>
   <script defer src="assets/soundscape.js"></script>
@@ -30,6 +28,7 @@
 <body>
   <canvas id="ether-field" aria-hidden="true"></canvas>
   <div class="sound-controls js-only"><button id="sound-toggle" aria-pressed="false" aria-label="{{soundOn}}" title="{{soundOn}}">♫</button><label><span class="sr-only">{{soundVolume}}</span><input id="sound-volume" aria-label="{{soundVolume}}" type="range" min="0" max="100" value="25"></label></div>
+  <a id="back-to-top" class="js-only" href="#home" hidden aria-label="{{backTop}}" title="{{backTop}}">↑</a>
   <div id="cursor-aura" aria-hidden="true"></div>
   <a class="skip-link" href="#main">{{skip}}</a>
   <div class="reading-progress" aria-hidden="true"></div>
@@ -44,7 +43,7 @@
   </header>
   <main id="main" tabindex="-1">
     <svg id="story-thread" aria-hidden="true"><defs><linearGradient id="thread-gradient" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#f6cc78"/><stop offset=".5" stop-color="#78cfc5"/><stop offset="1" stop-color="#dcb4ff"/></linearGradient></defs><path class="thread-guide"/><path class="thread-light"/><circle class="thread-head" r="5"/></svg>
-    <div id="intro-stage"><section id="home" class="hero" aria-labelledby="hero-title">
+    <div id="home"><section id="hero" class="hero" aria-labelledby="hero-title">
       <a class="scene-skip js-only" href="#story-1">{{skipScene}} ↓</a><div class="intro-dark" aria-hidden="true"></div><div class="intro-spark" aria-hidden="true"></div>
       <div class="hero-grid" aria-hidden="true"></div>
       <div class="hero-copy">
@@ -57,7 +56,7 @@
       <div class="tree-world">
         <div class="tree-orbit" aria-hidden="true"></div><div class="tree-nebula" aria-hidden="true"></div>
         <svg class="rune-ring" viewBox="0 0 640 640" aria-hidden="true"><defs><path id="rune-circle" d="M320 28a292 292 0 1 1 0 584a292 292 0 1 1 0-584"/></defs><text><textPath href="#rune-circle" textLength="1780" lengthAdjust="spacing">ᚦᛖ ᛟᛚᛞ ᚹᚨᛁᛊ ᚨᚱᛖ ᚦᛖ ᛟᚾᛚᛁ ᛈᚨᚦ ᛏᛟ ᚠᚱᛖᛖᛞᛟᛗ</textPath></text></svg>
-        <div class="tree-art"><img src="assets/yggdrasil.jpg" width="640" height="640" alt="" fetchpriority="high"><canvas id="tree-particles" aria-hidden="true"></canvas></div>
+        <div class="tree-art" aria-hidden="true"><svg id="tree-drawing" viewBox="0 0 640 640" width="640" height="640"><g id="tree-geometry">{{treeDrawing}}</g></svg></div>
         <nav class="tree-links" aria-label="{{treeNav}}">
           <a class="tree-node node-1" href="#work"><i aria-hidden="true"></i><span><small>ASGARD / 01</small>{{treeWork}}</span></a>
           <a class="tree-node node-2" href="#skills"><i aria-hidden="true"></i><span><small>MÍMIR / 03</small>{{treeSkills}}</span></a>
