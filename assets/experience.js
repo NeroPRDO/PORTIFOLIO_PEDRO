@@ -21,7 +21,7 @@
   let rain=[], sparks=[], pointerActive=false, storyPositions=[], pathSamples=[], touchUntil=0;
   let quiet=false, lunarActive=false, effectVisible=true, etherCleared=false;
   let physicsLoading;
-  let journeyStart=0, journeyTravel=0, journeyProgress=0, journeyOffset=100;
+  let journeyStart=0, journeyTravel=0, journeyDistance=0, journeyProgress=0, journeyOffset=100;
   let resizeTimer;
   const journey=$('#journey'), stage=$('.journey-stage'), track=$('.journey-track'), windowEl=$('.journey-window');
   const journeyCards=$$('.journey-card');
@@ -42,18 +42,21 @@
   function layoutJourney() {
     journey.classList.remove('journey-horizontal');
     journeyTravel=0;
+    journeyDistance=0;
     const headerHeight=$('.site-header').getBoundingClientRect().height;
     root.style.setProperty('--header-height',headerHeight+'px');
     journeyOffset=headerHeight+16;
     if (width>=300 && !reduced() && parseFloat(getComputedStyle(root).fontSize)<=18 && height>=560) {
       journey.classList.add('journey-horizontal');
       const cardHeight=Math.max(...journeyCards.map(card=>card.getBoundingClientRect().height));
-      const viewport=cardHeight+95;
+      const navigationHeight=$('.journey-navigation').offsetHeight;
+      const viewport=cardHeight+Math.max(95,navigationHeight+50);
       if (viewport>height-journeyOffset-12) {
         journey.classList.remove('journey-horizontal');
       } else {
         journeyTravel=Math.max(0,track.scrollWidth-windowEl.clientWidth);
-        stage.style.setProperty('--journey-travel',journeyTravel+'px');
+        journeyDistance=journeyTravel?Math.max(journeyTravel*1.35,height*.65):0;
+        stage.style.setProperty('--journey-travel',journeyDistance+'px');
         stage.style.setProperty('--journey-viewport',viewport+'px');
       }
     }
@@ -134,7 +137,7 @@
     });
     const pr=portrait.getBoundingClientRect();
     if(pr.bottom>0&&pr.top<height)portrait.style.setProperty('--portrait-scale',motion?(1+clamp((height-pr.top)/(height+pr.height))*.18).toFixed(3):'1');
-    journeyProgress=journeyTravel?clamp((y-journeyStart)/journeyTravel):0;
+    journeyProgress=journeyTravel?clamp((y-journeyStart)/journeyDistance):0;
     journey.style.setProperty('--journey-x',(-journeyProgress*journeyTravel).toFixed(1)+'px');
     journey.style.setProperty('--journey-progress',journeyProgress);
     journey.dataset.progress=journeyProgress.toFixed(4);
@@ -146,7 +149,7 @@
 
   function goToChapter(index) {
     const p=clamp(index/4);
-    if(journeyTravel)window.scrollTo({top:journeyStart+p*journeyTravel,behavior:reduced()?'instant':'smooth'});
+    if(journeyTravel)window.scrollTo({top:journeyStart+p*journeyDistance,behavior:reduced()?'instant':'smooth'});
     else journeyCards[clamp(index,0,4)].scrollIntoView({block:'center',behavior:'smooth'});
   }
   prev.addEventListener('click',()=>goToChapter(Math.round(journeyProgress*4)-1));

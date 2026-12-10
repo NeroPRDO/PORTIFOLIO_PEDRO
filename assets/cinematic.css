@@ -1,7 +1,7 @@
 /* Cinematic pacing comes from scroll distance, never cancelled touch gestures. */
 .scene-skip{position:absolute;right:var(--gutter);bottom:1rem;z-index:12;font-size:.7rem;color:var(--gold);padding:.65rem 1rem;background:#080e14d9;border:1px solid #edc77b55;border-radius:30px}
-.intro-dark,.intro-current,.intro-spark{display:none;pointer-events:none}.cinematic #home{height:300svh;position:relative;z-index:2;background:#080e14}
-.cinematic #hero{position:sticky;top:0;height:100svh;min-height:0;padding-top:3rem;overflow:clip}.cinematic .hero-copy,.cinematic .hero-bottom,.cinematic .tree-links,.cinematic .tree-caption{opacity:var(--intro-copy,1)}
+.intro-dark,.intro-current,.intro-spark{display:none;pointer-events:none}.cinematic #home{height:calc(var(--scene-height) + 265svh);position:relative;z-index:2;background:#080e14}
+.cinematic #hero{position:sticky;top:var(--header-height);height:var(--scene-height);min-height:0;padding-top:3rem;overflow:clip}.cinematic .hero-copy,.cinematic .hero-bottom,.cinematic .tree-links,.cinematic .tree-caption{opacity:var(--intro-copy,1)}
 .cinematic .tree-world{transition:none;transform:none}.cinematic .tree-art{transform:translate(var(--tree-x,0px),var(--tree-y,0px));transition:none}
 .cinematic .intro-dark{display:block;position:absolute;inset:0;background:#000;opacity:var(--intro-dark,0);z-index:8}
 .cinematic .intro-spark{display:block;position:absolute;left:50%;top:50%;width:6px;height:6px;border-radius:50%;background:radial-gradient(circle,#fff4cc 0%,#f5cf7d 20%,#dba64055 48%,transparent 72%);box-shadow:none;z-index:9;opacity:var(--spark-opacity,0);transform:translate(-50%,-50%) scale(var(--spark-scale,1))}
@@ -9,16 +9,16 @@
 .story-chapter{min-height:600px;padding-block:6rem}.story-copy h2{font-size:clamp(1.4rem,2vw,2.1rem);color:var(--gold);letter-spacing:-.02em}.story-prose{font-family:var(--display);font-size:clamp(1.15rem,1.5vw,1.55rem);line-height:1.8;color:#e0dfd4}.story-copy{max-width:39rem}.story-illustration{max-width:390px}.story-orbit{border-color:#cfeae84d}.thread-light{stroke-width:3}.thread-head{r:7;filter:drop-shadow(0 0 15px #ffe3a0)}
 .project-visual{transition:transform .15s ease-out,box-shadow .2s}.project-visual:hover{box-shadow:0 18px 60px #75c5b72b}.project:hover .project-visual img{transform:scale(calc(var(--image-zoom,1)*1.08))}.portrait-frame{transition:box-shadow .3s}.portrait-frame:hover{box-shadow:0 0 60px #e8c17044}.portrait-frame:hover img{filter:saturate(1.2);transform:scale(calc(var(--portrait-scale,1)*1.08))}
 #cursor-aura{width:46px;height:46px;margin:-23px 0 0 -23px;border-color:#ffe4a7cc;box-shadow:0 0 35px #89dacf60}.js .physics-settings{display:flex!important;gap:1rem;align-items:center;flex-wrap:wrap;margin-top:1.5rem}.physics-settings label{font-size:.8rem;display:flex;align-items:center;gap:.6rem}.physics-settings select{background:#152730;color:var(--ink);padding:.7rem;border:1px solid var(--line);font:inherit;max-width:100%}.physics-settings input{width:100px;accent-color:var(--gold)}.physics-controls{display:flex;flex-wrap:wrap;gap:.4rem}
-#moon-stage{position:relative;z-index:2;min-height:700px;background:radial-gradient(ellipse at 50% 48%,#23324744,transparent 65%),#080e14}.moon-sticky{min-height:700px;display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative;overflow:clip;padding:4rem var(--gutter)}.moon-heading{text-align:center;position:relative;z-index:3;opacity:var(--moon-copy,1)}.moon-heading h2{font:clamp(2rem,4vw,4rem)/1.1 var(--display);margin:.7rem 0 1rem}.moon-heading>p:last-child{font-size:.85rem}.moon-system{position:relative;display:flex;align-items:center;justify-content:center;gap:clamp(1rem,5vw,6rem);margin:3rem 0;width:100%;transform:scale(var(--moon-zoom,1));transform-origin:38% 50%;will-change:transform}.moon-system figure{margin:0;text-align:center}.moon-system canvas{display:block;border-radius:50%;width:100%;height:auto;box-shadow:0 0 60px #eac37e22,inset 0 0 3px #fff5;outline:1px solid #f0dfb822;background:radial-gradient(circle,#bab094,#171b21)}.moon-large{width:clamp(190px,27vw,350px)}.moon-small{width:clamp(110px,16vw,210px)}.moon-small canvas{box-shadow:0 0 55px #91c9dd22}.moon-system figcaption{font-size:.65rem;text-transform:uppercase;letter-spacing:.13em;margin-top:1rem;color:var(--muted);opacity:var(--moon-copy,1)}.moon-phase{text-align:center;z-index:3;opacity:var(--moon-copy,1)}.moon-phase>p{color:var(--gold);font-size:.9rem;min-height:1.8rem}.phase-dots{display:flex;gap:1rem;margin:1rem}.phase-dots i{width:6px;height:6px;border:1px solid #eac37e;border-radius:50%}.phase-dots .current{background:#ffe4a6;box-shadow:0 0 16px #ffe4a6}.moon-dark{position:absolute;inset:0;background:#000;opacity:var(--moon-dark,0);z-index:5;pointer-events:none}.cinematic #moon-stage{height:620svh}.cinematic .moon-sticky{position:sticky;top:0;height:100svh;min-height:0}.cinematic .contact-section{opacity:var(--contact-reveal,1);transform:translateY(calc((1 - var(--contact-reveal,1))*50px))}
+#moon-stage{position:relative;z-index:2;min-height:700px;background:radial-gradient(ellipse at 50% 48%,#23324744,transparent 65%),#080e14}.moon-sticky{min-height:700px;display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative;overflow:clip;padding:4rem var(--gutter)}.moon-heading{text-align:center;position:relative;z-index:3;opacity:var(--moon-copy,1)}.moon-heading h2{font:clamp(2rem,4vw,4rem)/1.1 var(--display);margin:.7rem 0 1rem}.moon-heading>p:last-child{font-size:.85rem}.moon-system{position:relative;display:flex;align-items:center;justify-content:center;gap:clamp(1rem,5vw,6rem);margin:3rem 0;width:100%;transform:scale(var(--moon-zoom,1));transform-origin:38% 50%;will-change:transform}.moon-system figure{margin:0;text-align:center}.moon-system canvas{display:block;border-radius:50%;width:100%;height:auto;box-shadow:0 0 60px #eac37e22,inset 0 0 3px #fff5;outline:1px solid #f0dfb822;background:radial-gradient(circle,#bab094,#171b21)}.moon-large{width:clamp(190px,27vw,350px)}.moon-small{width:clamp(110px,16vw,210px)}.moon-small canvas{box-shadow:0 0 55px #91c9dd22}.moon-system figcaption{font-size:.65rem;text-transform:uppercase;letter-spacing:.13em;margin-top:1rem;color:var(--muted);opacity:var(--moon-copy,1)}.moon-phase{text-align:center;z-index:3;opacity:var(--moon-copy,1)}.moon-phase>p{color:var(--gold);font-size:.9rem;min-height:1.8rem}.phase-dots{display:flex;gap:1rem;margin:1rem}.phase-dots i{width:6px;height:6px;border:1px solid #eac37e;border-radius:50%}.phase-dots .current{background:#ffe4a6;box-shadow:0 0 16px #ffe4a6}.moon-dark{position:absolute;inset:0;background:#000;opacity:var(--moon-dark,0);z-index:5;pointer-events:none}.cinematic #moon-stage{height:calc(var(--scene-height) + 650svh)}.cinematic .moon-sticky{position:sticky;top:var(--header-height);height:var(--scene-height);min-height:0}.cinematic .contact-section{opacity:var(--contact-reveal,1);transform:translateY(calc((1 - var(--contact-reveal,1))*50px))}
 .sound-controls{position:fixed;bottom:1rem;right:1rem;z-index:40;background:#0b151ded;border:1px solid #ead08c66;border-radius:30px;padding:.3rem .7rem;align-items:center;gap:.5rem;box-shadow:0 0 18px #0008}.js .sound-controls{display:flex!important}.sound-controls button{background:none;color:var(--gold);font-size:1.4rem;min-width:40px;min-height:40px}.sound-controls button[aria-pressed=true]{text-shadow:0 0 12px #ffe4aa}.sound-controls input{width:65px;accent-color:var(--gold)}.sound-controls label{display:none}.sound-controls:focus-within label,.sound-controls:hover label,.sound-controls.playing label{display:block}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
-@media(max-width:760px){.cinematic #home{height:280svh}.cinematic #hero{display:flex;flex-direction:column;justify-content:center;gap:0;padding:1.5rem var(--gutter) 3.5rem}.cinematic .hero-copy{width:100%;padding:0;flex-shrink:0}.cinematic h1{font-size:clamp(2.9rem,13vw,4.5rem)}.cinematic .availability{font-size:.5rem;margin-bottom:.6rem}.cinematic .hero-role{font-size:.72rem;margin-top:.8rem}.cinematic .hero-intro{font-size:.68rem;line-height:1.5;margin:.5rem 0 .8rem}.cinematic .hero .button{min-height:40px;padding:.5rem .8rem;font-size:.65rem}.cinematic .tree-world{width:min(62vw,33svh);margin:1.5rem auto .5rem;flex-shrink:0}.cinematic .tree-node span{font-size:.6rem}.cinematic .tree-node small{font-size:.35rem}.cinematic .tree-caption,.cinematic .hero-bottom{display:none}.cinematic .rune-ring{inset:-8%;width:116%;height:116%}.cinematic .scene-skip{font-size:.6rem;bottom:.7rem;padding:.5rem .8rem}.story-chapter{min-height:0;padding-block:4rem;gap:2rem}.story-prose{font-size:1.12rem;line-height:1.75}.story-copy h2{font-size:1.5rem}.story-chapter .story-illustration{width:220px}.physics-heading h3{font-size:1.5rem}.physics-settings{gap:.8rem}.physics-settings label{font-size:.7rem}.physics-settings .button{font-size:.65rem;padding:.7rem}.journey-horizontal .journey-card{width:calc(100vw - 3.5rem);min-height:350px;padding:1.2rem}.journey-horizontal .journey-navigation{display:flex}.journey-horizontal .journey-navigation .icon-button{display:inline-block!important}.journey-horizontal .journey-navigation span{display:inline}.journey-horizontal .journey-navigation p{font-size:.55rem}.journey-horizontal .journey-card h3{font-size:1.35rem}.journey-horizontal .journey-year{font-size:2.5rem}.moon-sticky{padding:2.5rem 1.5rem}.moon-heading h2{font-size:2rem}.moon-heading>p:last-child{font-size:.75rem}.moon-system{gap:1rem;margin:3rem 0}.moon-large{width:54vw}.moon-small{width:28vw}.moon-system figcaption{font-size:.5rem}.phase-dots{gap:.8rem}.moon-phase>p{font-size:.8rem}.cinematic #moon-stage{height:650svh}.sound-controls{bottom:.7rem;right:.7rem}.sound-controls input{width:55px}}
+@media(max-width:760px){.cinematic #home{height:calc(var(--scene-height) + 225svh)}.cinematic #hero{display:flex;flex-direction:column;justify-content:center;gap:0;padding:1.5rem var(--gutter) 3.5rem}.cinematic .hero-copy{width:100%;padding:0;flex-shrink:0}.cinematic h1{font-size:clamp(2.9rem,13vw,4.5rem)}.cinematic .availability{font-size:.5rem;margin-bottom:.6rem}.cinematic .hero-role{font-size:.72rem;margin-top:.8rem}.cinematic .hero-intro{font-size:.68rem;line-height:1.5;margin:.5rem 0 .8rem}.cinematic .hero .button{min-height:40px;padding:.5rem .8rem;font-size:.65rem}.cinematic .tree-world{width:min(62vw,33svh);margin:1.5rem auto .5rem;flex-shrink:0}.cinematic .tree-node span{font-size:.6rem}.cinematic .tree-node small{font-size:.35rem}.cinematic .tree-caption,.cinematic .hero-bottom{display:none}.cinematic .rune-ring{inset:-8%;width:116%;height:116%}.cinematic .scene-skip{font-size:.6rem;bottom:.7rem;padding:.5rem .8rem}.story-chapter{min-height:0;padding-block:4rem;gap:2rem}.story-prose{font-size:1.12rem;line-height:1.75}.story-copy h2{font-size:1.5rem}.story-chapter .story-illustration{width:220px}.physics-heading h3{font-size:1.5rem}.physics-settings{gap:.8rem}.physics-settings label{font-size:.7rem}.physics-settings .button{font-size:.65rem;padding:.7rem}.journey-horizontal .journey-card{width:calc(100vw - 3.5rem);min-height:350px;padding:1.2rem}.journey-horizontal .journey-navigation{display:flex}.journey-horizontal .journey-navigation .icon-button{display:inline-block!important}.journey-horizontal .journey-navigation span{display:inline}.journey-horizontal .journey-navigation p{font-size:.55rem}.journey-horizontal .journey-card h3{font-size:1.35rem}.journey-horizontal .journey-year{font-size:2.5rem}.moon-sticky{padding:2.5rem 1.5rem}.moon-heading h2{font-size:2rem}.moon-heading>p:last-child{font-size:.75rem}.moon-system{gap:1rem;margin:3rem 0}.moon-large{width:54vw}.moon-small{width:28vw}.moon-system figcaption{font-size:.5rem}.phase-dots{gap:.8rem}.moon-phase>p{font-size:.8rem}.cinematic #moon-stage{height:calc(var(--scene-height) + 660svh)}.sound-controls{bottom:.7rem;right:.7rem}.sound-controls input{width:55px}}
 @media(max-height:650px) and (min-width:761px){.cinematic h1{font-size:5rem}.cinematic .hero-intro{font-size:.75rem}.cinematic .tree-world{width:65%;margin:auto}.moon-system{margin:1rem 0}.moon-large{width:220px}.moon-small{width:130px}}
 .reduce-motion .physics-settings{display:none!important}.reduce-motion .scene-skip{display:none!important}.reduce-motion .contact-section{transform:none;opacity:1}.reduce-motion .moon-system{transform:none}.reduce-motion .moon-dark{display:none}.large-text .moon-system{flex-wrap:wrap}.large-text .moon-sticky{height:auto;min-height:700px}.large-text .story-prose{font-size:1rem}
 @media print{#home{height:auto!important}.scene-skip,#moon-stage,.sound-controls,.physics-settings{display:none!important}.hero{position:static!important}.contact-section{opacity:1!important;transform:none!important}}
 
 .scene-skip{right:auto;left:var(--gutter)}.moon-connector{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none;color:#edc77b;filter:drop-shadow(0 0 8px #edc77b88)}.moon-connector path{fill:none;stroke:currentColor;stroke-width:2}.moon-system{z-index:2}
 
-/* Keep the vector scene in a bounded paint surface during the zoom. */
+/* Pause decorative layers once the transition covers the tree. */
 .cinematic .tree-world{will-change:auto}
 
 
@@ -34,11 +34,88 @@
 
 /* The artwork stays at its designed size. Only the light crosses the full frame. */
 .tree-art{mix-blend-mode:screen;pointer-events:none}
-.tree-portrait{display:block;width:100%;height:100%;object-fit:contain;mask-image:radial-gradient(ellipse at center,#000 58%,transparent 78%)}
+.tree-portrait{display:block;width:100%;height:100%;object-fit:contain}
 .cinematic .tree-world{opacity:var(--tree-presence,1)}
 .cinematic .intro-current{display:block;position:absolute;inset:0;z-index:9;opacity:var(--current-opacity,0);background:radial-gradient(ellipse at 50% 50%,#9f581c44,transparent 58%),radial-gradient(ellipse at 20% 28%,#11636a24,transparent 54%)}
 .intro-current svg{display:block;width:100%;height:100%}
 .current-branch{fill:none;stroke:url(#current-light);stroke-linecap:round}
-.current-branch path{stroke-width:2.6;stroke-dasharray:1;stroke-dashoffset:var(--current-draw,1);vector-effect:non-scaling-stroke}
+.current-branch path{stroke-width:2.6;stroke-dasharray:1 2;stroke-dashoffset:var(--current-draw,1)}
 .current-branch .current-fine{stroke-width:1;opacity:.56}
 .cinematic .intro-spark{box-shadow:0 0 10px 2px #ffc86c4d}
+
+/* Scene layers are full bleed. Only the content uses the reading gutter. */
+:root{--scene-height:calc(100svh - var(--header-height));scroll-padding-top:calc(var(--header-height) + .75rem)}
+.site-header{inline-size:100%;min-inline-size:0;gap:clamp(.45rem,1.5vw,1.5rem);padding-inline:max(var(--gutter),env(safe-area-inset-left,0px)) max(var(--gutter),env(safe-area-inset-right,0px))}
+.header-controls{flex:none}.menu-button{white-space:nowrap;min-block-size:44px}
+.language-options{max-inline-size:min(230px,calc(100vw - 2rem));max-block-size:calc(100dvh - var(--header-height) - 1rem);overflow:auto}
+#hero{max-width:none;width:100%;margin-inline:0;padding-inline:max(var(--gutter),calc((100% - 96rem)/2));grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:clamp(1rem,3vw,3rem)}
+.cinematic #hero{grid-template-rows:minmax(0,1fr) auto;padding-top:clamp(1rem,3svh,3rem)}
+.hero-copy{padding-block:0}.hero-copy h1{font-size:clamp(3.35rem,7.6vw,8.5rem)}
+.hero-bottom{margin-top:0;padding-block:1.05rem 2.85rem}
+.hero .scene-skip{bottom:.6rem;left:max(var(--gutter),calc((100% - 96rem)/2))}
+.tree-world{width:min(100%,39rem);aspect-ratio:auto;margin:0 auto 2rem;justify-self:center;align-self:center}
+.cinematic .tree-world{width:min(100%,39rem,max(12rem,calc(var(--scene-height) - 9rem)))}
+.tree-disc{width:100%;aspect-ratio:1;position:relative;isolation:isolate}
+.tree-disc>.tree-orbit,.tree-disc>.rune-ring,.tree-disc>.tree-art{position:absolute;inset:0;width:100%;height:100%;margin:0;aspect-ratio:1}
+.tree-disc>.tree-orbit{border-radius:50%;transform:none}
+.tree-disc>.tree-orbit:after{inset:9%}
+.tree-disc>.tree-art{inset:9%;width:82%;height:82%;transform:none}
+.tree-portrait{
+  mask-image:linear-gradient(to right,transparent,#000 6%,#000 94%,transparent),linear-gradient(to bottom,transparent,#000 6%,#000 94%,transparent);
+  mask-composite:intersect;
+}
+.tree-links{inset:0}
+.tree-caption{bottom:-1.6rem;line-height:1.3}
+.tree-disc .rune-ring{transform-origin:50% 50%}
+.moon-sticky .scene-skip{left:var(--gutter)}
+@media (max-width:950px){.site-header .desktop-nav{display:none}.scene-skip{min-block-size:36px}}
+@media (max-width:760px){
+  #hero,.large-text #hero{grid-template-columns:minmax(0,1fr)}
+  .cinematic #hero{padding-block:clamp(.8rem,2svh,1.5rem) 2.8rem}
+  .hero-copy h1{font-size:clamp(2.85rem,12.7vw,5rem)}
+  .cinematic .tree-world{width:min(72vw,36svh,24rem);margin:1rem auto .3rem}
+  .tree-world{width:min(78vw,28rem);margin:1.75rem auto 2rem}
+  .tree-disc>.rune-ring{inset:0;width:100%;height:100%}
+  .node-1{left:42%}.node-2{right:-7%}.node-3{left:-7%}.node-4{left:-2%}.node-5{right:-6%}
+  .large-text .tree-links{padding-top:0;position:relative}
+  .large-text .tree-world{width:min(78vw,24rem);margin:1.5rem auto}
+  .moon-system{gap:clamp(.5rem,3vw,1rem);margin-block:clamp(1rem,4svh,2.4rem)}
+  .moon-large{width:min(52vw,31svh)}.moon-small{width:min(28vw,17svh)}
+}
+@media (max-height:730px){
+  .cinematic .hero-bottom{display:none}
+  .cinematic #hero{grid-template-rows:minmax(0,1fr);padding-bottom:2.4rem}
+  .cinematic .tree-world{margin-bottom:0}
+  .cinematic .hero-copy h1{font-size:clamp(2.6rem,min(7.5vw,12svh),6.5rem)}
+}
+@media (max-height:690px) and (max-width:760px){
+  .cinematic .hero-copy h1{font-size:clamp(2.5rem,11vw,3.55rem)}
+  .cinematic .tree-world{width:min(67vw,30svh,21rem)}
+}
+@media (max-width:360px){
+  .tree-node{gap:.15rem}.tree-node span{padding-inline:.25rem}
+  .cinematic .tree-node span{font-size:.57rem}
+  .site-header .header-controls{gap:.25rem}
+  .language-options{right:-2.5rem}
+}
+@media (min-width:761px){.large-text .hero-copy h1{font-size:clamp(2.5rem,6.6vw,7.25rem)}}
+
+/* Tablet width and low viewport height need different hero layouts. */
+html:not(.cinematic) :is(#hero,.moon-sticky) .scene-skip{display:none!important}
+@media (min-width:761px) and (max-width:950px){.hero-copy h1{font-size:clamp(2.8rem,7.1vw,4.35rem)}}
+@media (min-width:761px) and (max-height:560px){
+  #hero{padding-block:1.75rem 1rem}
+  #hero .hero-copy h1{font-size:clamp(2.5rem,min(7.5vw,12svh),5rem)}
+  #hero .availability{margin-bottom:1rem}
+  #hero .hero-role{margin-top:1rem}
+  #hero .hero-intro{margin-block:.65rem 1rem}
+  #hero .tree-world{width:min(100%,55svh,31rem)}
+  #hero .hero-bottom{display:none}
+}
+@media (max-width:760px){.tree-node span{max-inline-size:min(37vw,10rem);overflow-wrap:anywhere}}
+@media (max-width:360px){.site-header .menu-button>span:first-child{display:none}}
+.js:not(.reduce-motion) .reveal{transition-duration:.85s}
+
+.journey-horizontal .journey-navigation .icon-button{display:inline-block!important}
+.journey-horizontal .journey-navigation span{display:inline}
+@media (max-width:760px){.journey-horizontal .journey-navigation{flex-wrap:wrap;row-gap:.4rem}}

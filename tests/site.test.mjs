@@ -297,6 +297,7 @@ test('hero uses responsive artwork and a full-frame light transition', () => {
   for (const locale of locales) {
     const html = read(pageName(locale));
     assert.match(html, /<div id="home"><section id="hero"/);
+    assert.match(html, /class="tree-disc"[^>]*>\s*<div class="tree-orbit"[\s\S]*?class="rune-ring"[\s\S]*?class="tree-portrait"[\s\S]*?<\/div>\s*<\/div>\s*<nav class="tree-links"/);
     assert.match(html, /<img class="tree-portrait"[^>]+yggdrasil-ember-mobile\.webp 560w/);
     assert.match(html, /class="intro-current"[\s\S]*?preserveAspectRatio="none"/);
     assert.doesNotMatch(html, /<img[^>]+(?:yggdrasil\.jpg|tree-particles)|<script[^>]+matter\.min\.js/);

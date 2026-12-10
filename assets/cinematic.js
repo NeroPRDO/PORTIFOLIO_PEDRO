@@ -2,7 +2,7 @@
 (() => {
   const root=document.documentElement, $=s=>document.querySelector(s);
   const intro=$('#home'), hero=$('#hero'), tree=$('.tree-world'), moons=$('#moon-stage');
-  const topLink=$('#back-to-top'), heroBottom=$('.hero-bottom');
+  const topLink=$('#back-to-top'), heroBottom=$('.hero-bottom'), header=$('.site-header');
   const moonSystem=$('.moon-system'), moonSticky=$('.moon-sticky'), mainMoon=$('#moon-large');
   const connector=$('.moon-connector'), connectorPath=connector.querySelector('path');
   const clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
@@ -32,14 +32,16 @@
   }
   function layout(){
     const reduced=root.classList.contains('reduce-motion');
-    active=!reduced&&parseFloat(getComputedStyle(root).fontSize)<=18&&innerHeight>=500;
+    const headerHeight=header.getBoundingClientRect().height;
+    root.style.setProperty('--header-height',`${headerHeight}px`);
+    active=!reduced&&parseFloat(getComputedStyle(root).fontSize)<=18&&innerHeight-headerHeight>=480;
     root.classList.toggle('cinematic',active);
     tree.style.removeProperty('translate');
     const hr=hero.getBoundingClientRect(),tr=tree.getBoundingClientRect();
     dx=hr.left+hr.width/2-(tr.left+tr.width/2);dy=hr.height/2-(tr.top-hr.top+tr.height/2);
-    introTop=intro.getBoundingClientRect().top+scrollY;
+    introTop=intro.getBoundingClientRect().top+scrollY-headerHeight;
     introTravel=Math.max(1,intro.offsetHeight-hero.offsetHeight);
-    moonTop=moons.getBoundingClientRect().top+scrollY;
+    moonTop=moons.getBoundingClientRect().top+scrollY-headerHeight;
     moonTravel=Math.max(1,moons.offsetHeight-moonSticky.offsetHeight);
     const focusX=mainMoon.offsetLeft+mainMoon.offsetWidth/2;
     const focusY=mainMoon.offsetTop+mainMoon.offsetHeight/2;
