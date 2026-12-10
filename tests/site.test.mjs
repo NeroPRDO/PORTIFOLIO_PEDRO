@@ -293,14 +293,17 @@ test('lunar finale follows the tale and precedes contact in every language', () 
   }
 });
 
-test('hero zoom uses inline vector geometry and keeps home outside the sticky scene', () => {
+test('hero uses responsive artwork and a full-frame light transition', () => {
   for (const locale of locales) {
     const html = read(pageName(locale));
     assert.match(html, /<div id="home"><section id="hero"/);
-    assert.match(html, /<svg id="tree-drawing" viewBox="0 0 640 640"[^>]*><g id="tree-geometry">/);
+    assert.match(html, /<img class="tree-portrait"[^>]+yggdrasil-ember-mobile\.webp 560w/);
+    assert.match(html, /class="intro-current"[\s\S]*?preserveAspectRatio="none"/);
     assert.doesNotMatch(html, /<img[^>]+(?:yggdrasil\.jpg|tree-particles)|<script[^>]+matter\.min\.js/);
     assert.match(html, /id="back-to-top"[^>]+href="#home"[^>]+aria-label="[^"]+"/);
   }
+  assert.ok(fs.statSync(path.join(root, 'assets/yggdrasil-ember-mobile.webp')).size < 90_000);
+  assert.ok(fs.statSync(path.join(root, 'assets/yggdrasil-ember.webp')).size < 220_000);
   assert.ok(fs.statSync(path.join(root, 'assets/projects/bantads.webp')).size < 120_000);
   assert.ok(fs.statSync(path.join(root, 'assets/projects/tetris.webp')).size < 500_000);
 });

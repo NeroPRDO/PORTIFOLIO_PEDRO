@@ -2,7 +2,7 @@
 (() => {
   const root=document.documentElement, $=s=>document.querySelector(s);
   const intro=$('#home'), hero=$('#hero'), tree=$('.tree-world'), moons=$('#moon-stage');
-  const treeView=$('#tree-drawing'), topLink=$('#back-to-top'), heroBottom=$('.hero-bottom');
+  const topLink=$('#back-to-top'), heroBottom=$('.hero-bottom');
   const moonSystem=$('.moon-system'), moonSticky=$('.moon-sticky'), mainMoon=$('#moon-large');
   const connector=$('.moon-connector'), connectorPath=connector.querySelector('path');
   const clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
@@ -11,7 +11,6 @@
   const phases=['moonNew','moonWaxCrescent','moonFirstQuarter','moonWaxGibbous','moonFull','moonWanGibbous','moonLastQuarter','moonWanCrescent'];
   let introTop=0,introTravel=1,moonTop=0,moonTravel=1,dx=0,dy=0,frame=0,lastPhase=-1,layoutTimer;
   let active=false, lastIntro=-1, lastMoon=-1, drawLarge, drawSmall;
-  let treeSize=640, closeupSize=640;
   // Procedural stone textures are generated once, then lit by a moving sun vector.
   function sphere(canvas,seed,tint){
     const ctx=canvas.getContext('2d'),size=canvas.width,data=ctx.createImageData(size,size),surface=[];
@@ -37,8 +36,6 @@
     root.classList.toggle('cinematic',active);
     tree.style.removeProperty('translate');
     const hr=hero.getBoundingClientRect(),tr=tree.getBoundingClientRect();
-    treeSize=Math.min(tree.clientWidth,tree.clientHeight);
-    closeupSize=Math.max(treeSize,Math.hypot(hr.width,hr.height));
     dx=hr.left+hr.width/2-(tr.left+tr.width/2);dy=hr.height/2-(tr.top-hr.top+tr.height/2);
     introTop=intro.getBoundingClientRect().top+scrollY;
     introTravel=Math.max(1,intro.offsetHeight-hero.offsetHeight);
@@ -53,23 +50,25 @@
     if(p===lastIntro)return;
     lastIntro=p;
     intro.dataset.progress=p.toFixed(4);
-    const centered=smooth(p/.32),zoom=smooth((p-.28)/.36);
+    const centered=smooth(p/.32);
+    const light=smooth((p-.27)/.43);
+    const fade=smooth((p-.62)/.26);
+    const spark=smooth((p-.72)/.25);
+    const copyHidden=p>=.24;
     tree.style.translate=p===0?'':`${dx*centered}px ${dy*centered}px`;
-    const opening=smooth((p-.29)/.22);
-    const frameSize=treeSize+(closeupSize-treeSize)*opening;
-    hero.style.setProperty('--tree-frame-size',zoom>0?`${frameSize}px`:'');
-    const side=640*frameSize/Math.max(1,treeSize)/(1+zoom*17);
-    treeView.setAttribute('viewBox',`${320-side/2} ${320-side/2} ${side} ${side}`);
-    hero.classList.toggle('tree-closeup',zoom>.06);
+    hero.style.setProperty('--intro-copy',1-smooth(p/.24));
+    hero.style.setProperty('--tree-presence',1-smooth((p-.35)/.31));
+    hero.style.setProperty('--intro-dark',smooth((p-.29)/.37));
+    hero.style.setProperty('--current-draw',1-light);
+    hero.style.setProperty('--current-opacity',smooth((p-.27)/.13)*(1-fade));
+    hero.style.setProperty('--spark-opacity',spark*(1-smooth((p-.94)/.06)));
+    hero.style.setProperty('--spark-scale',1+spark*8);
+    hero.classList.toggle('intro-transition',p>.28);
     hero.classList.toggle('intro-ended',p>=1);
-    hero.style.setProperty('--intro-copy',1-smooth(p/.2));
-    $('.hero-copy').inert=p>=.2;$('.tree-links').inert=p>=.2;heroBottom.inert=p>=.2;
-    hero.style.setProperty('--intro-dark',smooth((p-.58)/.13));
-    const spark=smooth((p-.76)/.23);
-    hero.style.setProperty('--spark-opacity',p>.73?1:0);
-    hero.style.setProperty('--spark-scale',String(1+Math.pow(spark,3)*Math.max(innerWidth,innerHeight)/3));
-    hero.style.setProperty('--spark-glow',String(1-smooth((p-.94)/.06)));
-    hero.dataset.zoom=(1+zoom*17).toFixed(2);
+    $('.hero-copy').inert=copyHidden;
+    $('.tree-links').inert=copyHidden;
+    heroBottom.inert=copyHidden;
+    intro.dataset.scene=p>=.72?'spark':p>.28?'current':'tree';
   }
   function update(){
     frame=0;

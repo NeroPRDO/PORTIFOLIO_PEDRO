@@ -8,7 +8,7 @@
   const finePointer = matchMedia('(hover: hover) and (pointer: fine)');
   const reduced = () => root.classList.contains('reduce-motion');
   const messages = JSON.parse($('#messages').textContent);
-  const main = $('#main'), hero = $('#hero'), world = $('.tree-world');
+  const main = $('#main'), hero = $('#hero');
   const chapters = $$('.story-chapter');
   const thread = $('#story-thread'), guide = $('.thread-guide'), light = $('.thread-light'), head = $('.thread-head');
   const aura = $('#cursor-aura');
@@ -116,12 +116,7 @@
     const isInView=(el,ratio)=>{const rect=el.getBoundingClientRect();return rect.top<height*ratio&&rect.bottom>height*ratio};
     quiet=isInView(work,.5)||isInView(about,.5);
     lunarActive=isInView(lunar,.64);
-    effectVisible=!hero.classList.contains('tree-closeup')||$('#home').getBoundingClientRect().bottom<height*.9;
-    const heroRect=hero.getBoundingClientRect();
-    const heroProgress=clamp(-heroRect.top/Math.max(heroRect.height,1));
-    world.style.setProperty('--hero-scale',motion&&!root.classList.contains('cinematic')?(1+heroProgress*.34).toFixed(3):'1');
-    world.style.setProperty('--hero-progress',motion?heroProgress:'0');
-    if(!root.classList.contains('cinematic'))hero.dataset.zoom=motion?(1+heroProgress*.7).toFixed(3):'1';
+    effectVisible=!hero.classList.contains('intro-transition')||$('#home').getBoundingClientRect().bottom<height*.9;
     storyPositions.forEach(({top,bottom,center,element})=>{
       const p=clamp((y+height-top)/(height+bottom-top));
       const near=Math.abs(center-(y+height*.55))<height*.55;

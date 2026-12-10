@@ -30,7 +30,7 @@ Após editar fontes ou traduções, execute o build e os testes. Versione també
 - Navegação da árvore e menu com destinos equivalentes; links de salto, foco visível, diálogos nativos e títulos hierárquicos.
 - Tamanhos de texto 100%, 125% e 150%; zoom nativo do navegador permanece liberado.
 - Contraste ampliado e preferência de movimento reduzido; movimento ativado por padrão conforme a direção do projeto; o visitante pode reduzir os efeitos a qualquer momento.
-- Árvore vetorial gerada no build. O zoom altera a janela do desenho, com uma única camada de partículas que reage ao ponteiro e ao toque.
+- A abertura usa uma ilustração da árvore em WebP responsivo. O desenho fica no enquadramento original enquanto linhas de luz em SVG preenchem a tela. Uma única camada de partículas reage ao ponteiro e ao toque.
 - Filtros acessíveis com anúncio de resultados e contatos diretos por email/WhatsApp.
 - Preferências de acessibilidade e idioma são locais. Tradução de crioulo cabo-verdiano usa Santiago como referência e deve ser revista por falantes antes de ser tratada como tradução certificada.
 
@@ -62,7 +62,7 @@ O laboratório de tecnologias usa Matter.js para colisões, gravidade e arraste.
 
 ## Cenas, chuva e áudio
 
-`cinematic.js` coordena a abertura (árvore centralizada, zoom, escuridão e centelha) e o encerramento com duas luas procedurais. Ambas percorrem oito fases, seguidas de zoom e entrada do contato. Trechos sticky mais longos dão ritmo à rolagem sem interceptar gestos de toque. Links “Pular cena” mantêm acesso rápido. Aumento de texto e janelas baixas usam uma apresentação sem captura de rolagem.
+`cinematic.js` coordena a abertura (árvore centralizada, linhas de luz, escuridão e centelha) e o encerramento com duas luas procedurais. Ambas percorrem oito fases, seguidas de zoom e entrada do contato. Trechos sticky mais longos dão ritmo à rolagem sem interceptar gestos de toque. Links “Pular cena” mantêm acesso rápido. Aumento de texto e janelas baixas usam uma apresentação sem captura de rolagem.
 
 A chuva dourada Canvas reage ao vento, ao toque/ponteiro e à ponta do fio; reduz a intensidade sobre projetos e apresentação pessoal. O laboratório permite gravidade para baixo/cima, ausência de peso, vórtice, ajuste de força, impulso, dispersão e pausa. Em telas de toque, tocar em um bloco aplica impulso; a página mantém a rolagem vertical.
 

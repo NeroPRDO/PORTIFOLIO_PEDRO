@@ -44,7 +44,31 @@
   <main id="main" tabindex="-1">
     <svg id="story-thread" aria-hidden="true"><defs><linearGradient id="thread-gradient" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#f6cc78"/><stop offset=".5" stop-color="#78cfc5"/><stop offset="1" stop-color="#dcb4ff"/></linearGradient></defs><path class="thread-guide"/><path class="thread-light"/><circle class="thread-head" r="5"/></svg>
     <div id="home"><section id="hero" class="hero" aria-labelledby="hero-title">
-      <a class="scene-skip js-only" href="#story-1">{{skipScene}} ↓</a><div class="intro-dark" aria-hidden="true"></div><div class="intro-spark" aria-hidden="true"></div>
+      <a class="scene-skip js-only" href="#story-1">{{skipScene}} ↓</a><div class="intro-dark" aria-hidden="true"></div>
+      <div class="intro-current" aria-hidden="true">
+        <svg viewBox="0 0 1000 1000" preserveAspectRatio="none" width="1000" height="1000">
+          <defs><radialGradient id="current-light" cx=".5" cy=".5" r=".69"><stop stop-color="#fff5c9"/><stop offset=".26" stop-color="#ffc771"/><stop offset=".62" stop-color="#ad7a42"/><stop offset=".83" stop-color="#67b6ac"/><stop offset="1" stop-color="#2a7f80" stop-opacity=".25"/></radialGradient></defs>
+          <g class="current-branch">
+            <path pathLength="1" d="M500 500C510 438 495 407 450 366S341 304 369 223S375 70 313 -35"/>
+            <path pathLength="1" d="M500 500C527 434 610 441 633 371S731 264 712 159S796 22 816 -27"/>
+            <path pathLength="1" d="M500 500C475 459 403 468 347 431S279 316 184 316S41 244 -38 179"/>
+            <path pathLength="1" d="M500 500C587 480 647 529 735 491S846 381 1036 417"/>
+            <path pathLength="1" d="M500 500C485 552 521 616 451 657S313 635 252 731S97 791 -41 920"/>
+            <path pathLength="1" d="M500 500C545 552 565 600 626 638S734 679 768 762S908 905 1027 896"/>
+            <path pathLength="1" d="M500 500C485 560 512 621 537 710S547 861 563 1030"/>
+            <path pathLength="1" d="M500 500C541 403 518 341 546 263S530 93 578 -24"/>
+            <path class="current-fine" pathLength="1" d="M500 500C454 447 468 404 398 336S324 244 230 225S59 155 43 -28"/>
+            <path class="current-fine" pathLength="1" d="M500 500C526 459 600 425 612 336S661 250 640 174S635 52 672 -25"/>
+            <path class="current-fine" pathLength="1" d="M500 500C462 476 438 479 360 454S205 421 140 473S37 526 -25 490"/>
+            <path class="current-fine" pathLength="1" d="M500 500C544 479 605 506 675 473S741 424 801 431S925 385 1040 296"/>
+            <path class="current-fine" pathLength="1" d="M500 500C477 564 439 578 415 623S357 692 318 721S279 877 183 1030"/>
+            <path class="current-fine" pathLength="1" d="M500 500C553 559 605 567 687 583S793 616 827 699S964 752 1030 796"/>
+            <path class="current-fine" pathLength="1" d="M500 500C515 558 534 623 566 663S643 714 635 807S665 959 712 1029"/>
+            <path class="current-fine" pathLength="1" d="M500 500C478 439 538 373 517 292S486 185 492 101S457 25 429 -23"/>
+          </g>
+        </svg>
+      </div>
+      <div class="intro-spark" aria-hidden="true"></div>
       <div class="hero-grid" aria-hidden="true"></div>
       <div class="hero-copy">
         <p class="eyebrow availability"><span class="status-dot" aria-hidden="true"></span>{{availability}}</p>
@@ -56,7 +80,7 @@
       <div class="tree-world">
         <div class="tree-orbit" aria-hidden="true"></div><div class="tree-nebula" aria-hidden="true"></div>
         <svg class="rune-ring" viewBox="0 0 640 640" aria-hidden="true"><defs><path id="rune-circle" d="M320 28a292 292 0 1 1 0 584a292 292 0 1 1 0-584"/></defs><text><textPath href="#rune-circle" textLength="1780" lengthAdjust="spacing">ᚦᛖ ᛟᛚᛞ ᚹᚨᛁᛊ ᚨᚱᛖ ᚦᛖ ᛟᚾᛚᛁ ᛈᚨᚦ ᛏᛟ ᚠᚱᛖᛖᛞᛟᛗ</textPath></text></svg>
-        <div class="tree-art" aria-hidden="true"><svg id="tree-drawing" viewBox="0 0 640 640" width="640" height="640"><g id="tree-geometry">{{treeDrawing}}</g></svg></div>
+        <div class="tree-art" aria-hidden="true"><img class="tree-portrait" src="assets/yggdrasil-ember.webp" srcset="assets/yggdrasil-ember-mobile.webp 560w, assets/yggdrasil-ember.webp 1120w" sizes="(max-width: 760px) 65vw, (max-width: 1300px) 49vw, 700px" width="1120" height="1120" alt="" decoding="async" fetchpriority="high"></div>
         <nav class="tree-links" aria-label="{{treeNav}}">
           <a class="tree-node node-1" href="#work"><i aria-hidden="true"></i><span><small>ASGARD / 01</small>{{treeWork}}</span></a>
           <a class="tree-node node-2" href="#skills"><i aria-hidden="true"></i><span><small>MÍMIR / 03</small>{{treeSkills}}</span></a>
